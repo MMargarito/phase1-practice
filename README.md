@@ -129,6 +129,11 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
   "4": {"name": "Tokyo", "latitude": 35.6762, "longitude": 139.6503}
 }
 ```
+### Example of dataclasses
+```
+Site(name="New York", latitude=40.7128, longitude= -74.0060)
+WeatherRow(site="New York", temp_c=8.4, wind_kmh= 14.2)
+```
 
 ### Testing
 
