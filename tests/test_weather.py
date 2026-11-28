@@ -51,7 +51,6 @@ def test_load_sites(tmp_path):
     tmp_sites = {"1":{"name": "New York", "latitude": 40.7128, "longitude": -74.0060}, "2":{"name": "Paris", "latitude": 48.8566, "longitude": 2.3522}}
 
     d = tmp_path
-    d.mkdir
     p = d/"sites.json"
 
     with open(p, mode="w") as sites:
