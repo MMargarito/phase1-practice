@@ -1,7 +1,6 @@
 import pytest
 from weather import transform, Site, WeatherRow, load_sites
 import copy
-from dataclasses import dataclass
 import json
 
 parsed_data = {
