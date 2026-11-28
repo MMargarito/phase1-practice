@@ -26,7 +26,7 @@ class WeatherRow:
 
 
 
-def load_sites(sites_path:str) -> list[Site] | dict[Any, Any]:
+def load_sites(sites_path:str | Path) -> list[Site] | list[Any]:
     sites_list = []
 
     try:
@@ -37,7 +37,7 @@ def load_sites(sites_path:str) -> list[Site] | dict[Any, Any]:
 
     except FileNotFoundError:
         print(f"Could not find sites file: {sites_path}")
-        return {}
+        return []
     else:
         return sites_list
 
@@ -113,8 +113,7 @@ def main() -> None:
 
     w_list = caller(sites_path, url)
     site_weather_csv_writer(csv_path, w_list)
-    print(w_list)
-    print(load_sites(sites_path))
+    
 
 
 if __name__ == "__main__":
