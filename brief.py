@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from dataclasses import dataclass
 
 url = f"https://api.openweathermap.org/data/2.5/weather"
-params = ["lat", "lon", "API key"]
+
 
 @dataclass
 class Site:
@@ -14,7 +14,7 @@ class Site:
     lon: float
 
 
-def response_summary(response_json:dict[str, str | float | list[dict[str, float | str]]], site) -> str:
+def response_summary(response_json:dict[str, str | float | list[dict[str, float | str]]], site: Site) -> str:
     return f"The current weather at {site.name} is {response_json['weather'][0]['description']}, {response_json['main']['temp']}F with a windspeed of {response_json['wind']['speed']}mph."
     
 
@@ -38,7 +38,8 @@ def weather_fetch(url: str, site: Site) -> dict[str, str | float | list[dict[str
     except httpx.HTTPStatusError as e:
         if e.response.status_code == 401:
             print(f"Key rejected. {e.response.status_code}. Please check API key is active.")
-        raise
+        else:
+            print(f"{e.response.status_code} Failed to get a response from {url}. ")
     
     data = response.json()
     return data
