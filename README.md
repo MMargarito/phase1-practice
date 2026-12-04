@@ -163,15 +163,15 @@ The current weather at Queens, New York is broken clouds, 51.48F with a windspee
 uv run pytest tests/test_brief.py
 ```
 
-### Example of site dataclaass
+### Example of site dataclass
 ```
 Site(name="Queens, New York", lat=40.71, lon=-73.88)
 ```
 
 ### Testing
 - **`test_response_summary()`**: This test makes sure the response is generating the expected string
-- **`test_response_missing_key()`**: This test weather a missing key in the response json file raises the KeyError
+- **`test_response_missing_key()`**: This test whether a missing key in the response json file raises the KeyError
 - **`test_key_getter_exit()`**: This uses monkeypatch to test the output of a missing API key
-- **`test_key_getter_gets()`**: This tests the the key_getter funtion correctly gets the API key.
+- **`test_key_getter_gets()`**: This tests the the key_getter function correctly gets the API key.
 
-> **Note:** Please note that the tests do not make live network calls. Weather can change within the hour, so making live calls would be unpredictable and have a negative effect on automated testing. Instead, the tests check the transform function using a sample fetch response.
+> **Note:** Please note that the tests do not make live network calls. Weather can change within the hour, so making live calls would be unpredictable and have a negative effect on automated testing. Instead, the tests check the response_summary function using a sample fetch response.
