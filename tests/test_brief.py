@@ -55,14 +55,14 @@ response_dict = {
 test_site = Site(name="LaLaLand", lat=10.99, lon=-44.34)
 
 def test_response_summary():
-     assert response_summary(response_dict, test_site) == "The current weather at LaLaLand is moderate rain, 298.48F with a windspeed of 0.62mph."
+    assert response_summary(response_dict, test_site) == "The current weather at LaLaLand is moderate rain, 298.48F with a windspeed of 0.62mph."
 
 def test_response_missing_key():
-     site_missing_field = copy.deepcopy(response_dict)
-     site_missing_field.pop("wind")
+    site_missing_field = copy.deepcopy(response_dict)
+    site_missing_field.pop("wind")
      
-     with pytest.raises(KeyError):
-        response_summary(site_missing_field, test_site)
+    with pytest.raises(KeyError):
+      response_summary(site_missing_field, test_site)
 
 def test_key_getter_exit(monkeypatch):
     monkeypatch.delenv("KEY", raising=False)
