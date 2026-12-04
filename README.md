@@ -143,3 +143,35 @@ WeatherRow(site="New York", temp_c=8.4, wind_kmh= 14.2)
 
 
 > **Note:** Please note that the tests do not make live network calls. Weather can change within the hour, so making live calls would be unpredictable and have a negative effect on automated testing. Instead, the tests check the transform function using a sample fetch response.
+
+# `brief.py`
+
+This program uses `httpx` to fetch weather information for a site from a weather API called `api.openweathermap.org`.
+
+In order to run the program, an internet connection is required (not required for tests).
+
+### Running the script
+```bash
+
+uv run brief.py
+```
+### Example Output
+The current weather at Queens, New York is broken clouds, 51.48F with a windspeed of 10.36mph.
+
+### Running the tests
+```bash
+uv run pytest tests/test_brief.py
+```
+
+### Example of site dataclaass
+```
+Site(name="Queens, New York", lat=40.71, lon=-73.88)
+```
+
+### Testing
+- **`test_response_summary()`**: This test makes sure the response is generating the expected string
+- **`test_response_missing_key()`**: This test weather a missing key in the response json file raises the KeyError
+- **`test_key_getter_exit()`**: This uses monkeypatch to test the output of a missing API key
+- **`test_key_getter_gets()`**: This tests the the key_getter funtion correctly gets the API key.
+
+> **Note:** Please note that the tests do not make live network calls. Weather can change within the hour, so making live calls would be unpredictable and have a negative effect on automated testing. Instead, the tests check the transform function using a sample fetch response.
