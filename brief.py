@@ -13,8 +13,8 @@ class Site:
     lat: float
     lon: float
 
-class KeyResponseError(Exception):
-    """Raised when the httpx response is caused by an API key error."""
+class APIResponseError(Exception):
+    """Raised when the httpx response is caused by an API response error."""
     pass
 
 
@@ -38,14 +38,14 @@ def weather_fetch(url: str, site: Site) -> dict[str, str | float | list[dict[str
         response = httpx.get(url, params={"lat": site.lat,
                                       "lon": site.lon,
                                       "units": "imperial",
-                                      "appid": key_getter("OPENWEATHER_API_KEY")}, timeout=10)
+                                      "appid": key_getter("OPENWEATHER_API_KEY")}, timeout=3)
         response.raise_for_status()
 
     except httpx.HTTPStatusError as e:
         if e.response.status_code == 401:
-            raise KeyResponseError(f"Key rejected. {e.response.status_code}. Please check API key is active.") from None
+            raise APIResponseError(f"Key rejected. {e.response.status_code}. Please check API key is active.") from None
         else:
-            print(f"{e.response.status_code} Failed to get a response from {url}. ")
+            raise APIResponseError(f"An error occured with the API response {e.response.status_code}.")
     
     data = response.json()
     return data
@@ -56,8 +56,14 @@ def main() -> None:
     load_dotenv()
     try:
         print(response_summary(weather_fetch(url, site_1), site_1))
-    except KeyResponseError as e:
+    except APIResponseError as e:
         sys.exit(f"{e}")
+
+    except httpx.TimeoutException as e:
+        sys.exit(f"The connection could not be established. (Timeout Error)")
+
+    except httpx.RequestError as e:
+        sys.exit(f"A connection error occured. Please assure you have internet connection.")
 
 
 
