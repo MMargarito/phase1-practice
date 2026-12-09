@@ -1,6 +1,10 @@
 import pytest
 import copy
-from brief import response_summary, key_getter, Site
+import httpx
+from httpx import get
+from brief import response_summary, key_getter, Site, APIResponseError, weather_fetch
+import brief
+import os
 
 response_dict = {
   "coord": {
@@ -52,7 +56,16 @@ response_dict = {
   "cod": 200
 }
 
+
+
+def fake_weather_fetch(url, params, timeout):
+    req = httpx.Request("GET", url)
+    return httpx.Response(401, request=req)
+def fake_key_getter(name):
+    return "FAKE123"
+
 test_site = Site(name="LaLaLand", lat=10.99, lon=-44.34)
+url = "sample.com"
 
 def test_response_summary():
     assert response_summary(response_dict, test_site) == "The current weather at LaLaLand is moderate rain, 298.48F with a windspeed of 0.62mph."
@@ -68,8 +81,17 @@ def test_key_getter_exit(monkeypatch):
     monkeypatch.delenv("KEY", raising=False)
     with pytest.raises(SystemExit) as exc_info:
         key_getter("KEY")
-    assert "KEY" in exc_info.value.code
+    assert "KEY" in str(exc_info.value.code)
 
 def test_key_getter_gets(monkeypatch):
     monkeypatch.setenv("KEY", "123")
     assert key_getter("KEY") == "123"
+
+def test_missing_attribute(monkeypatch):
+    monkeypatch.setenv("KEY", "FAKE123")
+    monkeypatch.setattr(httpx, "get", fake_weather_fetch)
+    monkeypatch.setattr(brief, "key_getter", fake_key_getter) 
+    
+    with pytest.raises(APIResponseError) as exc_info:
+      weather_fetch(url, test_site)
+      assert "FAKE123" not in str(exc_info) 
