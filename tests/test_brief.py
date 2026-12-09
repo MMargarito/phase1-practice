@@ -87,14 +87,13 @@ def test_key_getter_gets(monkeypatch):
     monkeypatch.setenv("KEY", "123")
     assert key_getter("KEY") == "123"
 
-def test_missing_attribute(monkeypatch):
+def test_error_message_safe(monkeypatch):
     monkeypatch.setenv("KEY", "FAKE123")
     monkeypatch.setattr(httpx, "get", fake_weather_fetch)
     monkeypatch.setattr(brief, "key_getter", fake_key_getter) 
     
     with pytest.raises(APIResponseError) as exc_info:
       weather_fetch(url, test_site)
-    print(exc_info.value.__cause__)  
-    print(exc_info.value.__context__)
-    print(exc_info.value.__suppress_context__)
     assert str(exc_info.value.__suppress_context__) == "True"
+    assert "FAKE123" not in str(exc_info.value)
+    assert "Key rejected" in str(exc_info.value)
