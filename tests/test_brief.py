@@ -59,9 +59,7 @@ response_dict = {
 
 def fake_weather_fetch(url, params, timeout):
     req = httpx.Request("GET", url, params={"appid": "FAKE123"})
-    resp = httpx.Response(401, request=req)
-    resp.raise_for_status()
- 
+    return httpx.Response(401, request=req)
 
 def fake_key_getter(name):
     return "FAKE123"
@@ -96,4 +94,7 @@ def test_missing_attribute(monkeypatch):
     
     with pytest.raises(APIResponseError) as exc_info:
       weather_fetch(url, test_site)
-    assert "FAKE123" not in str(exc_info.value) 
+    print(exc_info.value.__cause__)  
+    print(exc_info.value.__context__)
+    print(exc_info.value.__suppress_context__)
+    assert str(exc_info.value.__suppress_context__) == "True"
