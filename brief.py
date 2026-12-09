@@ -1,4 +1,5 @@
 import httpx
+from httpx import get
 import os
 import sys
 from dotenv import load_dotenv
@@ -38,14 +39,14 @@ def weather_fetch(url: str, site: Site) -> dict[str, str | float | list[dict[str
         response = httpx.get(url, params={"lat": site.lat,
                                       "lon": site.lon,
                                       "units": "imperial",
-                                      "appid": key_getter("OPENWEATHER_API_KEY")}, timeout=3)
+                                      "appid": key_getter("OPENWEATHER_API_KEY")}, timeout=10)
         response.raise_for_status()
 
     except httpx.HTTPStatusError as e:
         if e.response.status_code == 401:
             raise APIResponseError(f"Key rejected. {e.response.status_code}. Please check API key is active.") from None
         else:
-            raise APIResponseError(f"An error occured with the API response {e.response.status_code}.")
+            raise APIResponseError(f"An error occured with the API response {e.response.status_code}.") from None
     
     data = response.json()
     return data
